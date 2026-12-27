@@ -12,6 +12,8 @@ import { roughPoint, type Place, type Point } from './places';
 // On the web the site and its server are the same origin; the iOS app talks to the site.
 const BASE = process.env.EXPO_PUBLIC_API_BASE_URL || (Platform.OS === 'web' ? '' : WEBSITE_URL);
 const TIMEOUT_MS = 25_000;
+/** Answers are cached by address; this changes when what the server returns does. */
+const ANSWER_VERSION = 2;
 
 export class NearbyLookupError extends Error {}
 
@@ -34,7 +36,7 @@ export async function lookUpPlaces(here: Point): Promise<Place[]> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch(`${BASE}/api/nearby?lat=${rough.lat}&lon=${rough.lon}`, { signal: controller.signal });
+    const response = await fetch(`${BASE}/api/nearby?lat=${rough.lat}&lon=${rough.lon}&v=${ANSWER_VERSION}`, { signal: controller.signal });
     if (!response.ok) throw new NearbyLookupError(`Lookup failed (${response.status})`);
     const body = (await response.json()) as { places?: unknown[] };
     return (body.places ?? []).map(parsePlace).filter((place): place is Place => place !== null);
