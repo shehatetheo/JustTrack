@@ -29,6 +29,8 @@ import { remainingFor } from '@/lib/suggest/fill';
 import { formatNumber } from '@/utils/format';
 import { defaultMealType } from '@/utils/mealTime';
 
+const MAX_RESTAURANTS = 10;
+
 /** High-protein orders at the restaurants around the user, chosen for what is left of their day. */
 export default function NearbyScreen() {
   return (
@@ -58,7 +60,9 @@ function Nearby() {
   const mealType = defaultMealType(now);
 
   const sorted = useMemo(() => (state.status === 'ready' ? sortNearby(state.places, state.here, chainNames()) : null), [state]);
-  const menus = useMenus(sorted?.chains ?? [], mealType);
+  // In a city there can be dozens; the closest handful is what "near me" means.
+  const closest = useMemo(() => (sorted?.chains ?? []).slice(0, MAX_RESTAURANTS), [sorted]);
+  const menus = useMenus(closest, mealType);
   const best = useMemo(() => bestAcross(menus.map((menu) => menu.rows), remaining, 3), [menus, remaining]);
   const sections = useMemo(() => menus.map((menu) => ({ ...menu, picks: proteinPicks(menu.rows, remaining, 3) })).filter((menu) => menu.picks.length > 0), [menus, remaining]);
   const distanceOf = useMemo(() => new Map(menus.map((menu) => [menu.chain, menu.meters])), [menus]);
