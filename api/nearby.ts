@@ -15,7 +15,7 @@ const USER_AGENT = 'JustTrack/1.0 (open source; https://github.com/theokkk4/Just
 const CHAIN_RADIUS_METERS = 5000;
 /** Everything else only close by, or a city centre would return thousands. */
 const OTHER_RADIUS_METERS = 1500;
-const MAX_CHAIN_PLACES = 500;
+const MAX_CHAIN_PLACES = 1500;
 const MAX_OTHER_PLACES = 250;
 
 /**

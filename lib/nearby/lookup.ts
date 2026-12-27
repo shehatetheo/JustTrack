@@ -13,7 +13,7 @@ import { roughPoint, type Place, type Point } from './places';
 const BASE = process.env.EXPO_PUBLIC_API_BASE_URL || (Platform.OS === 'web' ? '' : WEBSITE_URL);
 const TIMEOUT_MS = 25_000;
 /** Answers are cached by address; this changes when what the server returns does. */
-const ANSWER_VERSION = 2;
+const ANSWER_VERSION = 3;
 
 export class NearbyLookupError extends Error {}
 
