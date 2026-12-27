@@ -71,6 +71,7 @@ function RootNavigator() {
           <Stack.Screen name="settings/fast" options={{ presentation: 'modal' }} />
           <Stack.Screen name="weight/index" />
           <Stack.Screen name="weight/log" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="nearby" options={{ presentation: 'modal' }} />
         </Stack.Protected>
         <Stack.Protected guard={!welcomed}>
           <Stack.Screen name="welcome" />

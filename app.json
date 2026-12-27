@@ -57,6 +57,12 @@
           "cameraPermission": "JustTrack uses the camera to photograph meals and scan barcodes."
         }
       ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "JustTrack uses your location, only when you ask, to find restaurants near you and suggest high-protein orders from their menus."
+        }
+      ],
       "./plugins/withoutPushEntitlement",
       "expo-video",
       "expo-asset"

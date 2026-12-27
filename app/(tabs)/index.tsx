@@ -122,6 +122,18 @@ export default function HomeScreen() {
       <View style={styles.body}>
         <FastCard />
         {isToday ? <FillCard eaten={totals} calorieGoal={settings.calorieGoal} macroGoals={settings.macroGoals} now={now} /> : null}
+        {isToday ? (
+          <PressScale onPress={() => router.push('/nearby')} pressScale={0.985} haptic="select" accessibilityRole="button" accessibilityLabel="High protein near me" accessibilityHint="Finds the strongest protein orders at restaurants around you" style={[styles.nearby, { backgroundColor: colors.surface, borderColor: colors.borderAccent }]}>
+            <AppIcon name="pin" size={18} color={colors.accent} />
+            <View style={styles.nearbyText}>
+              <ThemedText variant="subheadEmphasized">high protein near me</ThemedText>
+              <ThemedText variant="footnote" color="secondary">
+                the strongest orders at restaurants around you
+              </ThemedText>
+            </View>
+            <AppIcon name="chevronRight" size={14} color={colors.textTertiary} weight="semibold" />
+          </PressScale>
+        ) : null}
         <Heading
           title="daily meals"
           tagline="what was eaten, written down"
@@ -159,6 +171,8 @@ const styles = StyleSheet.create({
   streak: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, height: 36, paddingHorizontal: Spacing.md, borderRadius: Radii.full, borderWidth: HAIRLINE },
   tabular: { fontVariant: ['tabular-nums'] },
   body: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.xl, gap: Spacing.lg },
+  nearby: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, minHeight: 60, paddingVertical: Spacing.md, paddingHorizontal: Spacing.lg, borderRadius: Radii.xl, borderWidth: HAIRLINE },
+  nearbyText: { flex: 1, gap: 2 },
   cards: { gap: Spacing.md },
   footnote: { textAlign: 'center', marginTop: Spacing.lg, paddingHorizontal: Spacing.lg },
 });

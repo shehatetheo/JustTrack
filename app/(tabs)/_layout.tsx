@@ -13,7 +13,7 @@ import { useAppTheme } from '@/contexts/ThemeContext';
 
 const TAB_PATHS = ['/', '/stats', '/scan', '/profile'];
 /** Routes that open as a sheet over the tabs. */
-const SHEET_PATHS = ['/food', '/entry', '/scan/', '/settings', '/weight/log', '/privacy', '/support'];
+const SHEET_PATHS = ['/food', '/entry', '/scan/', '/settings', '/weight/log', '/nearby', '/privacy', '/support'];
 
 /**
  * While a sheet is open the tabs go dark behind it, so the day's numbers

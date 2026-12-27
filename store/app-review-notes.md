@@ -75,3 +75,27 @@ Apple requires it to be captured **on a physical iPhone running the latest iOS**
 App Store Connect also accepts an attachment: on the version page under App Review Information there is an **Attachments** area where you can upload the .mov directly (keep it under 500 MB). Doing both is fine.
 
 ---
+
+---
+
+## When a build with "High protein near me" is submitted (build 22 or later)
+
+Build 21 does not ask for location, so leave the notes above as they are for it. From the first build that includes the "High protein near me" screen:
+
+1. Add this under **2. SETUP AND HOW TO REACH THE MAIN FEATURES** in the notes:
+
+```
+- High protein near me (Home → "high protein near me"): optional. If the user taps "Use my location", the app asks for When In Use location, finds restaurants around them, and lists the highest-protein items from the menus bundled in the app, chosen to fit the calories and protein the user has left today. Declining location changes nothing else in the app. Restaurants the app has no menu for are listed with a general ordering tip and no numbers.
+```
+
+2. Add this under **3. EXTERNAL SERVICES**, and change the last line of that section to the one below:
+
+```
+- OpenStreetMap (Overpass API): used only by "High protein near me" to look up restaurants around the user. The device rounds the position to two decimal places (about a kilometre) before it is sent; the request goes through a small function on our website's host (Vercel), which forwards it and stores nothing.
+No authentication service, payment processor, analytics SDK, ad network or crash reporter is used. Nothing about the user is stored on any server.
+```
+
+3. In App Store Connect → **App Privacy**, add **Location → Coarse Location**, used for **App Functionality**, **not linked** to the user and **not used for tracking**.
+
+4. The location permission message in the build reads: "JustTrack uses your location, only when you ask, to find restaurants near you and suggest high-protein orders from their menus."
+

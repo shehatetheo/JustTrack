@@ -7,7 +7,7 @@ export const PRIVACY_URL = `${WEBSITE_URL}/privacy`;
 export const SUPPORT_URL = `${WEBSITE_URL}/support`;
 export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 
-export const LEGAL_DATELINE = 'Updated November 14, 2026';
+export const LEGAL_DATELINE = 'Updated December 27, 2026';
 
 export const PRIVACY_INTRO = `${APP_NAME} is built so that there is nothing to collect. There is no account, no sign-in, no ads, and no analytics. This page explains the few moments when data leaves your phone and why.`;
 
@@ -40,9 +40,16 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
     ],
   },
   {
+    heading: 'Restaurants near you',
+    paragraphs: [
+      'The app asks for your location only if you tap "High protein near me", and uses it only while that screen is open. Your position is rounded to about a kilometre on your device, and only that rounded position is sent, through our server, to OpenStreetMap’s Overpass service to look up restaurants in the area. Your exact position never leaves your phone; distances are worked out on the device.',
+      'The rounded position is not saved, logged, or tied to you. If you say no to location, nothing else in the app changes.',
+    ],
+  },
+  {
     heading: 'What we never do',
     paragraphs: [
-      'We do not create accounts or profiles, do not use advertising or analytics SDKs, do not track you across apps or websites, and do not sell or share personal data. The app does not ask for your location or contacts.',
+      'We do not create accounts or profiles, do not use advertising or analytics SDKs, do not track you across apps or websites, and do not sell or share personal data. The app does not ask for your contacts, and asks for your location only in the one place described above.',
     ],
   },
   {
