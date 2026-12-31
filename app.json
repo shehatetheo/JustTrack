@@ -60,7 +60,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "JustTrack uses your location, only when you ask, to find restaurants near you and suggest high-protein orders from their menus."
+          "locationWhenInUsePermission": "JustTrack uses your location, only when you ask, to find restaurants near you and suggest high-protein orders from their menus.",
+          "locationAlwaysAndWhenInUsePermission": "JustTrack uses your location, only when you ask, to find restaurants near you and suggest high-protein orders from their menus.",
+          "locationAlwaysPermission": "JustTrack uses your location, only when you ask, to find restaurants near you and suggest high-protein orders from their menus."
         }
       ],
       "./plugins/withoutPushEntitlement",
