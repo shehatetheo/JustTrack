@@ -46,4 +46,30 @@ describe('analyzeMealPhoto', () => {
     expect(analysis.foods).toHaveLength(1);
     expect(analysis.note).toBe('Part of the plate is cut off.');
   });
+
+  it('falls back to the server when Google turns the built-in key away', async () => {
+    process.env.EXPO_PUBLIC_GEMINI_API_KEY = 'revoked';
+    fetchMock.mockImplementation(async (url) =>
+      String(url).includes('generativelanguage.googleapis.com') ? reply(400, { error: { code: 400, message: 'API key not valid. Please pass a valid API key.' } }) : reply(200, { foods: [food], note: null })
+    );
+    const analysis = await analyzeMealPhoto(image);
+    expect(analysis.foods[0].name).toBe('Waffle');
+    expect(String(fetchMock.mock.calls[fetchMock.mock.calls.length - 1][0])).toMatch(/\/api\/analyze-meal$/);
+  });
+
+  it('reports the key’s own failure when the server cannot help either', async () => {
+    process.env.EXPO_PUBLIC_GEMINI_API_KEY = 'revoked';
+    fetchMock.mockImplementation(async (url) => (String(url).includes('generativelanguage.googleapis.com') ? reply(403, { error: { code: 403, message: 'Forbidden' } }) : reply(503, { error: { code: 'not_configured', message: 'No key.' } })));
+    const error = await analyzeMealPhoto(image).catch((caught: unknown) => caught);
+    expect(error).toMatchObject({ code: 'not_configured' });
+    expect((error as Error).message).toMatch(/build/i);
+  });
+
+  it('does not go to the server for a photo Gemini declined', async () => {
+    process.env.EXPO_PUBLIC_GEMINI_API_KEY = 'built-in';
+    fetchMock.mockResolvedValue(reply(400, { error: { code: 400, message: 'Request blocked by safety settings.' } }));
+    const error = await analyzeMealPhoto(image).catch((caught: unknown) => caught);
+    expect(error).toMatchObject({ code: 'declined' });
+    expect(fetchMock.mock.calls.every(([url]) => String(url).includes('generativelanguage.googleapis.com'))).toBe(true);
+  });
 });

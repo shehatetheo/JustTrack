@@ -11,6 +11,10 @@ export { ScanError };
  *   asks Gemini directly from the device.
  * - Otherwise the app calls its own /api/analyze-meal function (hosted with
  *   the web app), which holds the key server-side.
+ *
+ * A key baked into a build cannot be changed once the build is on a phone,
+ * so when Gemini turns that key away (revoked, expired, out of quota) the
+ * app tries the server function before giving up.
  */
 
 /** Empty on the web, where the API shares the app's origin; set for native builds. */
@@ -41,9 +45,31 @@ async function postToServer(path: string, payload: unknown, signal?: AbortSignal
   return body;
 }
 
-export async function analyzeMealPhoto(image: { base64: string; mediaType: string }, signal?: AbortSignal): Promise<MealAnalysis> {
+/** Failures that are about this build's key or Google's side, which the server function may not share. */
+const WORTH_THE_SERVER = new Set(['not_configured', 'upstream_error', 'rate_limited']);
+
+/** Asks Gemini from the device when the build has a key, and the server when it has none or the key fails. */
+async function ask(direct: (apiKey: string) => Promise<unknown>, viaServer: () => Promise<unknown>): Promise<unknown> {
   const apiKey = directApiKey();
-  const raw = apiKey ? await analyzeWithGemini(image, apiKey, signal) : await postToServer('/api/analyze-meal', { image: image.base64, mediaType: image.mediaType }, signal);
+  if (!apiKey) return viaServer();
+  try {
+    return await direct(apiKey);
+  } catch (error) {
+    if (!(error instanceof ScanError) || !WORTH_THE_SERVER.has(error.code)) throw error;
+    try {
+      return await viaServer();
+    } catch {
+      // The server could not help either; the first failure is the one that explains what happened.
+      throw error;
+    }
+  }
+}
+
+export async function analyzeMealPhoto(image: { base64: string; mediaType: string }, signal?: AbortSignal): Promise<MealAnalysis> {
+  const raw = await ask(
+    (apiKey) => analyzeWithGemini(image, apiKey, signal),
+    () => postToServer('/api/analyze-meal', { image: image.base64, mediaType: image.mediaType }, signal)
+  );
   const analysis = parseMealAnalysis(raw);
   if (!analysis) throw new ScanError('bad_response', UNREADABLE);
   return analysis;
@@ -56,8 +82,10 @@ export const MAX_DESCRIPTION_LENGTH = 500;
 export async function analyzeMealDescription(text: string, signal?: AbortSignal): Promise<MealAnalysis> {
   const trimmed = text.trim().slice(0, MAX_DESCRIPTION_LENGTH);
   if (!trimmed) throw new ScanError('bad_request', 'Tell us what you ate first.');
-  const apiKey = directApiKey();
-  const raw = apiKey ? await describeWithGemini(trimmed, apiKey, signal) : await postToServer('/api/describe-meal', { text: trimmed }, signal);
+  const raw = await ask(
+    (apiKey) => describeWithGemini(trimmed, apiKey, signal),
+    () => postToServer('/api/describe-meal', { text: trimmed }, signal)
+  );
   const analysis = parseMealAnalysis(raw);
   if (!analysis) throw new ScanError('bad_response', UNREADABLE);
   return analysis;
