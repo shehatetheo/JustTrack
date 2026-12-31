@@ -44,13 +44,18 @@ export function useMealScan() {
     [router]
   );
 
-  /** Analyze a typed description of the meal; opens the review screen while it works. */
+  /**
+   * Analyze a typed description of the meal; opens the review screen while it
+   * works. From the describe sheet the review takes the sheet's place; from
+   * Home it opens on top, so closing it lands back on Home.
+   */
   const describe = useCallback(
-    async (text: string) => {
+    async (text: string, options: { from?: 'sheet' | 'home' } = {}) => {
       if (inFlight.current) return;
       setInFlight(true);
       startDescription(text.trim());
-      router.replace('/scan/review');
+      if (options.from === 'home') router.push('/scan/review');
+      else router.replace('/scan/review');
       try {
         finishAnalysis(await analyzeMealDescription(text));
       } catch (error) {

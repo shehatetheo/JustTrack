@@ -128,8 +128,8 @@ export function StoryPage({ compact }: { compact: boolean }) {
         React.createElement('span', { style: dropCap, 'aria-hidden': true }, 'T'),
         React.createElement('span', { style: srOnly }, 'T'),
         compact
-          ? 'here was a tracker that asked for nothing. Point it at dinner, and it writes down what it sees.'
-          : 'here was a tracker that asked for nothing: no sign-up, no ads, no one keeping count but you. Point it at dinner, and it writes down what it sees. The book stays on your own device.'
+          ? 'here was a tracker that asked for nothing. Tell it what you ate, or point it at dinner, and it writes it down.'
+          : 'here was a tracker that asked for nothing: no sign-up, no ads, no one keeping count but you. Tell it what you ate, or point it at dinner, and it writes it down. The book stays on your own device.'
       )}
       <View style={styles.flourish}>
         <Flourish size={150} color={lavender(0.7)} />

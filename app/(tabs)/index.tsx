@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 
 import { CaloriesLeft } from '@/components/home/CaloriesLeft';
+import { DescribeBox } from '@/components/home/DescribeBox';
 import { FillCard } from '@/components/home/FillCard';
 import { MacroRings } from '@/components/home/MacroRings';
 import { MealCard } from '@/components/home/MealCard';
@@ -22,7 +23,7 @@ import { ThemedText } from '@/components/ui/ThemedText';
 import { PRIVACY_LINE } from '@/constants/brand';
 import { HAIRLINE, MIN_TAP, Radii, Spacing } from '@/constants/theme';
 import { useAddSheet } from '@/hooks/useAddSheet';
-import { useAppTheme } from '@/contexts/ThemeContext';
+import { OnDark, useAppTheme } from '@/contexts/ThemeContext';
 import { useCurrentTime } from '@/hooks/useCurrentTime';
 import { useLog } from '@/hooks/useLog';
 import { useSettings } from '@/hooks/useSettings';
@@ -67,6 +68,8 @@ export default function HomeScreen() {
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.content}
       contentInsetAdjustmentBehavior="never"
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
       scrollEventThrottle={16}
       onScroll={(event) => {
         const y = event.nativeEvent.contentOffset.y;
@@ -113,6 +116,12 @@ export default function HomeScreen() {
           </PressScale>
         </View>
         <WeekStrip today={today} selected={day} onSelect={setPicked} />
+        {isToday ? (
+          // The hero is dark in both themes, so the box takes the dark inks there.
+          <OnDark>
+            <DescribeBox />
+          </OnDark>
+        ) : null}
         <InkReveal key={day.toDateString()}>
           <CaloriesLeft eaten={totals.calories} goal={settings.calorieGoal} />
           <MacroRings totals={totals} goals={settings.macroGoals} />

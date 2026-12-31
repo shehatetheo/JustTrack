@@ -55,7 +55,7 @@ function Welcome() {
           </Stagger>
           <Stagger delay={200 + MONOGRAM_DRAW_MS - 80}>
             <ThemedText variant="largeTitle" style={[styles.center, { color: colors.onHero }]} accessibilityRole="header">
-              {'snap your food.\nknow your calories.'}
+              {'say what you ate.\nknow your calories.'}
             </ThemedText>
           </Stagger>
           <Stagger delay={200 + MONOGRAM_DRAW_MS + 40}>
